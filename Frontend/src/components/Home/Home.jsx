@@ -1,8 +1,11 @@
 import React from "react";
 import { images } from "../../assets/image";
 import MotionWrapper from "../../MotionWrapper";
+import { Link } from "react-scroll";
+import { useNavigate } from "react-router-dom";
 
 function Home() {
+  const navigate=useNavigate();
   return (
     <section
       id="home"
@@ -36,18 +39,18 @@ function Home() {
 
         <MotionWrapper delay={0.6}>
           <div className="flex justify-center md:justify-start gap-4 pt-4">
-            <a
-              href="projects"
-              className="px-6 py-3 bg-teal-500 hover:bg-teal-600 rounded-xl shadow-md transition font-semibold"
+            <Link
+             to="projects"
+              className="px-6 py-3 bg-teal-500 hover:bg-teal-600 rounded-xl shadow-md transition font-semibold cursor-pointer"
             >
               View Projects
-            </a>
-            <a
-              href="#resume"
+            </Link>
+            <button
+             onClick={()=>navigate("/resume")}
               className="px-6 py-3 border border-teal-500 text-teal-400 hover:bg-teal-500 hover:text-white rounded-xl shadow-md transition font-semibold"
             >
               Resume
-            </a>
+            </button>
           </div>
         </MotionWrapper>
       </div>

@@ -19,6 +19,14 @@ export default function Project() {
       </div>
 
       <div className="sm:grid-cols-2 grid md:grid-cols-3  gap-20">
+        <Card 
+          title={"Knowtify (Knowledge Assistant"}
+          description={"Knowtify is an AI-powered RAG system built with Node.js, React, LangChain, Qdrant, and Tailwind CSS that delivers context-aware AI chat. It retrieves knowledge from text, PDFs, YouTube links, and websites using semantic search, with a scalable React frontend and Node.js/Express backend."}
+          image={images.knowtify}
+          gitHub={"https://github.com/SinghRiya05/NoteAI"}
+          demoLink={"https://knowtify-plum.vercel.app/"}
+        />
+        
         <Card
           title={"My Blog-Space (MERN)"}
           description={`Blog-Space (MERN) is a modern full-stack blogging platform.
@@ -37,7 +45,8 @@ export default function Project() {
           The persona is designed to simulate his teaching style in an interactive way.
           It helps learners explore programming concepts with clarity and motivation.`}
         image={images.persona} gitHub={"https://github.com/SinghRiya05/Persona_project.git"} demoLink={"https://persona-project-neon.vercel.app/"}/>
-        <Card />
+        
+
       </div>
     </section>
   );

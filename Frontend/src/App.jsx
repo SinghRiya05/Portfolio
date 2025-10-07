@@ -1,24 +1,34 @@
-import About from "./components/About/About"
-import Footer from "./components/Footer"
-import Home from "./components/Home/Home"
-import Navbar from "./components/Navbar"
-import Project from "./components/Projects/Project"
-import Skills from "./components/Skills/Skills"
+import About from "./components/About/About";
+import Footer from "./components/Footer";
+import Home from "./components/Home/Home";
+import Navbar from "./components/Navbar";
+import Project from "./components/Projects/Project";
+import Resume from "./components/Resume/Resume";
+import Skills from "./components/Skills/Skills";
+import { Route, Routes } from "react-router-dom";
 
-//#1c2529
-//#a1d1b1
 function App() {
   return (
     <>
-    <Navbar/>
-    <Home/>
-    <About/>
-    <Skills/>
-    <Project/>
-    <Footer/>
-   
+     
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <>
+             <Navbar />
+              <Home />
+              <About />
+              <Skills />
+              <Project />
+              <Footer />
+            </>
+          }
+        />
+        <Route path="/resume" element={<Resume />} />
+      </Routes>
     </>
-  )
+  );
 }
 
-export default App
+export default App;

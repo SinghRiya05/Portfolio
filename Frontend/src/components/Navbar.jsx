@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from "react";
 import { GitBranch, Heart, Menu, X } from "lucide-react";
 import { Link } from "react-scroll";
+import { Navigate, useNavigate } from "react-router-dom";
 
 function Navbar() {
+  const mavigate=useNavigate();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -23,7 +25,6 @@ function Navbar() {
     { name: "About", to: "about" },
     { name: "Skills", to: "skills" },
     { name: "Projects", to: "projects" },
-    { name: "Resume", to: "resume" },
   ];
 
   return (
