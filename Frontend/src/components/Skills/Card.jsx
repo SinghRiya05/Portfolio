@@ -1,13 +1,20 @@
 import React from "react";
+import { motion } from "framer-motion";
 
-function Card({ name }) {
+function Card({ name, category }) {
   return (
-    <div className="border-1 border-teal-400 text-center p-5 rounded-xl 
-                    bg-[#223036] hover:bg-teal-500 hover:text-black 
-                    shadow-md hover:shadow-teal-400/50 
-                    transition-all duration-300 ease-in-out cursor-pointer">
-      <span className="font-medium text-lg">{name}</span>
-    </div>
+    <motion.div
+      whileHover={{ y: -5, scale: 1.02 }}
+      whileTap={{ scale: 0.98 }}
+      className="glass rounded-2xl p-6 flex flex-col items-center justify-center text-center cursor-default group hover:border-teal-400/50 transition-colors"
+    >
+      <div className="text-xs font-bold uppercase tracking-widest text-teal-500 mb-2 opacity-50 group-hover:opacity-100 transition-opacity">
+        {category}
+      </div>
+      <span className="font-bold text-lg text-white group-hover:text-teal-300 transition-colors">
+        {name}
+      </span>
+    </motion.div>
   );
 }
 

@@ -3,65 +3,84 @@ import { images } from "../../assets/image";
 import MotionWrapper from "../../MotionWrapper";
 import { Link } from "react-scroll";
 import { useNavigate } from "react-router-dom";
+import { Typewriter } from "react-simple-typewriter";
 
 function Home() {
-  const navigate=useNavigate();
+  const navigate = useNavigate();
   return (
     <section
       id="home"
-      style={{ backgroundImage: `url(${images.bg})` }}
-      className="relative scroll-mt-20 sm:pt-26  pt-34  bg-cover min-h-screen flex flex-col md:flex-row items-center px-8 md:px-16 md:pt-12"
+      className="relative min-h-screen pt-32 pb-16 overflow-hidden bg-[#1c2529] flex flex-col md:flex-row items-center px-8 md:px-20"
     >
-      <div className="absolute inset-0 bg-black/60"></div>
+      {/* Dynamic Background Elements */}
+      <div className="absolute top-20 left-10 w-64 h-64 bg-teal-500/10 rounded-full blur-3xl animate-pulse-slow"></div>
+      <div className="absolute bottom-20 right-10 w-80 h-80 bg-green-500/10 rounded-full blur-3xl animate-pulse-slow"></div>
 
-      {/* Left Content */}
-      <div className="relative z-10 flex-1 text-center md:text-left lg:pl-28 text-white space-y-6">
+      {/* Main Content */}
+      <div className="relative z-10 flex-1 text-center md:text-left space-y-8">
         <MotionWrapper delay={0}>
-          <h1 className="text-4xl lg:text-6xl md:text-5xl font-extrabold">
-            Hi There! 👋
+          <h1 className="text-4xl lg:text-7xl md:text-5xl font-extrabold text-white">
+            Hi There! <span className="inline-block animate-bounce">👋</span>
           </h1>
         </MotionWrapper>
 
         <MotionWrapper delay={0.2}>
-          <h2 className="text-4xl md:text-5xl font-bold lg:text-6xl">
+          <h2 className="text-5xl md:text-6xl font-bold lg:text-8xl">
             I’m{" "}
-            <span className="riya bg-gradient-to-r from-teal-400 to-green-500 bg-clip-text text-transparent">
+            <span className="text-gradient">
               Riya Singh
             </span>
           </h2>
         </MotionWrapper>
 
         <MotionWrapper delay={0.4}>
-          <h3 className="text-2xl md:text-3xl text-gray-300 font-medium">
-            MERN Stack Developer
-          </h3>
+          <div className="h-12 md:h-16 text-2xl md:text-4xl text-gray-300 font-medium">
+            <span className="text-teal-400">
+              <Typewriter
+                words={[
+                  "MERN Stack Developer",
+                  "Generative AI Enthusiast",
+                  "AI Agent Builder",
+                  "Creative Problem Solver",
+                ]}
+                loop={0}
+                cursor
+                cursorStyle="_"
+                typeSpeed={70}
+                deleteSpeed={50}
+                delaySpeed={1500}
+              />
+            </span>
+          </div>
         </MotionWrapper>
 
         <MotionWrapper delay={0.6}>
-          <div className="flex justify-center md:justify-start gap-4 pt-4">
+          <div className="flex flex-wrap justify-center md:justify-start gap-5 pt-4">
             <Link
-             to="projects"
-              className="px-6 py-3 bg-teal-500 hover:bg-teal-600 rounded-xl shadow-md transition font-semibold cursor-pointer"
+              to="projects"
+              smooth={true}
+              className="px-8 py-4 bg-teal-500 hover:bg-teal-600 text-white rounded-2xl shadow-xl shadow-teal-500/20 transition-all transform hover:-translate-y-1 font-bold cursor-pointer"
             >
-              View Projects
+              Explore My Work
             </Link>
             <button
-             onClick={()=>navigate("/resume")}
-              className="px-6 py-3 border border-teal-500 text-teal-400 hover:bg-teal-500 hover:text-white rounded-xl shadow-md transition font-semibold"
+              onClick={() => navigate("/resume")}
+              className="px-8 py-4 border-2 border-teal-500 text-teal-400 hover:bg-teal-500 hover:text-white rounded-2xl shadow-xl transition-all transform hover:-translate-y-1 font-bold"
             >
-              Resume
+              View Resume
             </button>
           </div>
         </MotionWrapper>
       </div>
 
-      {/* Right Image */}
-      <MotionWrapper delay={0.8} direction="right">
-        <div className="flex-1 flex justify-center mt-10 md:mt-0">
+      {/* Right Image with Floating Effect */}
+      <MotionWrapper delay={0.8} direction="right" className="flex-1">
+        <div className="relative flex justify-center mt-12 md:mt-0 animate-float">
+          <div className="absolute inset-0 bg-teal-400/20 rounded-full blur-2xl scale-75"></div>
           <img
             src={images.Home1}
             alt="profile"
-            className="w-72 md:w-96 lg:w-[450px] object-contain lg:mr-28 drop-shadow-[0_10px_25px_rgba(0,0,0,0.5)]"
+            className="relative w-80 md:w-[450px] lg:w-[550px] object-contain drop-shadow-2xl filter brightness-110"
           />
         </div>
       </MotionWrapper>

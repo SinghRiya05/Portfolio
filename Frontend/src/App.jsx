@@ -5,6 +5,7 @@ import Navbar from "./components/Navbar";
 import Project from "./components/Projects/Project";
 import Resume from "./components/Resume/Resume";
 import Skills from "./components/Skills/Skills";
+import InteractiveInfo from "./components/InteractiveInfo";
 import { Route, Routes } from "react-router-dom";
 
 function App() {
@@ -19,6 +20,7 @@ function App() {
              <Navbar />
               <Home />
               <About />
+              <InteractiveInfo />
               <Skills />
               <Project />
               <Footer />

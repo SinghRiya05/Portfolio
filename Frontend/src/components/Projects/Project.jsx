@@ -1,52 +1,55 @@
 import React from "react";
 import Card from "./Card";
 import { images } from "../../assets/image";
+import MotionWrapper from "../../MotionWrapper";
 
 export default function Project() {
   return (
     <section
       id="projects"
-      className="bg-[#1c2529] scroll-mt-16 min-h-screen text-white lg:pt-24 py-10 px-6 md:px-24"
+      className="bg-[#1c2529] scroll-mt-16 min-h-screen text-white py-24 px-6 md:px-24"
     >
-      {/* Heading */}
-      <div className="text-center mb-16">
-        <h2 className="text-4xl font-extrabold text-teal-300 ">
-          My Recent Works
-        </h2>
-        <p className="mt-3 text-gray-400 text-lg">
-          Here are a few projects I've worked on recently
-        </p>
-      </div>
+      <div className="max-w-7xl mx-auto">
+        {/* Heading */}
+        <div className="text-center mb-20">
+          <MotionWrapper delay={0}>
+            <h2 className="text-4xl md:text-5xl font-extrabold text-teal-300 mb-4">
+              CRAFTED WITH <span className="text-white">PASSION</span>
+            </h2>
+            <div className="w-20 h-1.5 bg-teal-500 mx-auto rounded-full"></div>
+          </MotionWrapper>
+          <MotionWrapper delay={0.2}>
+            <p className="mt-6 text-gray-400 text-lg max-w-2xl mx-auto">
+              A collection of projects where I've combined technical expertise with creative problem solving.
+            </p>
+          </MotionWrapper>
+        </div>
 
-      <div className="sm:grid-cols-2 grid md:grid-cols-3  gap-20">
-        <Card 
-          title={"Knowtify (Knowledge Assistant"}
-          description={"Knowtify is an AI-powered RAG system built with Node.js, React, LangChain, Qdrant, and Tailwind CSS that delivers context-aware AI chat. It retrieves knowledge from text, PDFs, YouTube links, and websites using semantic search, with a scalable React frontend and Node.js/Express backend."}
-          image={images.knowtify}
-          gitHub={"https://github.com/SinghRiya05/NoteAI"}
-          demoLink={"https://knowtify-plum.vercel.app/"}
-        />
-        
-        <Card
-          title={"My Blog-Space (MERN)"}
-          description={`Blog-Space (MERN) is a modern full-stack blogging platform.
-          Built with MongoDB, Express, React, and Node.js for smooth performance.
-          Users can sign up, log in, and create engaging blog posts.
-          It features secure authentication and an easy-to-use interface.
-          A clean space to share ideas and explore community content.`}
-          image={images.blog}
-          demoLink={"https://blog-application-tau-steel.vercel.app/"}
-          gitHub={"https://github.com/SinghRiya05/Blog_Application.git"}
-        />
-        <Card
-          title={"AI Chat Persona"}
-          description={`This AI persona is inspired by Hitesh Choudhary, a popular YouTuber and educator.
-          It provides coding guidance, tech insights, and mentorship-like responses.
-          The persona is designed to simulate his teaching style in an interactive way.
-          It helps learners explore programming concepts with clarity and motivation.`}
-        image={images.persona} gitHub={"https://github.com/SinghRiya05/Persona_project.git"} demoLink={"https://persona-project-neon.vercel.app/"}/>
-        
-
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+          <Card 
+            title={"Knowtify AI Assistant"}
+            description={"An AI-powered RAG system delivering context-aware chat. Retrieves knowledge from PDFs, YouTube, and websites using semantic search."}
+            image={images.knowtify}
+            gitHub={"https://github.com/SinghRiya05/NoteAI"}
+            demoLink={"https://knowtify-plum.vercel.app/"}
+          />
+          
+          <Card
+            title={"MERN Blog-Space"}
+            description={"Modern full-stack blogging platform with secure authentication, engaging interfaces, and seamless community content exploration."}
+            image={images.blog}
+            demoLink={"https://blog-application-tau-steel.vercel.app/"}
+            gitHub={"https://github.com/SinghRiya05/Blog_Application.git"}
+          />
+          
+          <Card
+            title={"AI Persona Project"}
+            description={"Simulates educational teaching styles using advanced AI modeling to provide mentorship-like coding guidance and tech insights."}
+            image={images.persona} 
+            gitHub={"https://github.com/SinghRiya05/Persona_project.git"} 
+            demoLink={"https://persona-project-neon.vercel.app/"}
+          />
+        </div>
       </div>
     </section>
   );
