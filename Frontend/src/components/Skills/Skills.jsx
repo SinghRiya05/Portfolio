@@ -8,11 +8,14 @@ function Skills() {
     { category: "Frontend", name: "CSS" },
     { category: "Frontend", name: "JavaScript (ES6+)" },
     { category: "Frontend", name: "React.js" },
+    { category: "Frontend", name: "Next.js" },
     { category: "Frontend", name: "Tailwind CSS" },
+    { category: "Frontend", name: "Redux toolkit" },
 
     { category: "Backend / DB", name: "Node.js" },
     { category: "Backend / DB", name: "Express.js" },
     { category: "Backend / DB", name: "MongoDB" },
+    { category: "Backend / DB", name: "MySQL" },
 
     { category: "Generative AI", name: "LLMs" },
     { category: "Generative AI", name: "RAG" },
