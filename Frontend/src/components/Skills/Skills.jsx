@@ -26,6 +26,7 @@ function Skills() {
     { category: "Tools & Others", name: "Git & GitHub" },
     { category: "Tools & Others", name: "Postman" },
     { category: "Tools & Others", name: "VS Code" },
+    { category: "Tools & Others", name: "Socket.io" },
   ];
 
   return (

@@ -26,6 +26,13 @@ export default function Project() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+            <Card 
+            title={"Student Nexus – Academic Networking Platform"}
+            image={images.nexus}
+            description={"Student Nexus is a comprehensive university networking platform that connects students, alumni, and teachers within a single digital ecosystem.It enables real-time messaging, academic resource sharing, and a dynamic social feed to promote collaboration and professional networking"}
+            demoLink={"https://factglint.com/"}
+          />
+          
           <Card 
             title={"Knowtify AI Assistant"}
             description={"An AI-powered RAG system delivering context-aware chat. Retrieves knowledge from PDFs, YouTube, and websites using semantic search."}
@@ -42,13 +49,7 @@ export default function Project() {
             gitHub={"https://github.com/SinghRiya05/Blog_Application.git"}
           />
           
-          <Card
-            title={"AI Persona Project"}
-            description={"Simulates educational teaching styles using advanced AI modeling to provide mentorship-like coding guidance and tech insights."}
-            image={images.persona} 
-            gitHub={"https://github.com/SinghRiya05/Persona_project.git"} 
-            demoLink={"https://persona-project-neon.vercel.app/"}
-          />
+         
         </div>
       </div>
     </section>
