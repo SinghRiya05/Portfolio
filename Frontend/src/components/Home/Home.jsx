@@ -1,91 +1,236 @@
-import React from "react";
-import { images } from "../../assets/image";
-import MotionWrapper from "../../MotionWrapper";
+import React, { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Link } from "react-scroll";
 import { useNavigate } from "react-router-dom";
 import { Typewriter } from "react-simple-typewriter";
+import { ArrowRight, FileText, Github, Linkedin, Twitter } from "lucide-react";
 
-function Home() {
+gsap.registerPlugin(ScrollTrigger);
+
+export default function Home() {
   const navigate = useNavigate();
+  const pinRef = useRef(null);
+  const laptopFrameRef = useRef(null);
+  const scrollCueRef = useRef(null);
+  const heroContentRef = useRef(null);
+
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReducedMotion(mq.matches);
+    const onChange = (e) => setReducedMotion(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  useEffect(() => {
+    const pinEl = pinRef.current;
+    if (!pinEl || reducedMotion) return;
+
+    const mm = gsap.matchMedia();
+
+    // Desktop: Single-source Hero scales seamlessly from inside the laptop screen -> full viewport
+    mm.add("(min-width: 1024px)", () => {
+      gsap.set(laptopFrameRef.current, { scale: 1, opacity: 1 });
+      gsap.set(heroContentRef.current, { scale: 0.54, y: -16 });
+      gsap.set(scrollCueRef.current, { opacity: 1, y: 0 });
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: pinEl,
+          pin: true,
+          scrub: 0.65,
+          start: "top top",
+          end: "+=1150",
+          anticipatePin: 1,
+          refreshPriority: 2,
+        },
+      });
+
+      tl.to(scrollCueRef.current, { opacity: 0, y: 14, duration: 0.18, ease: "power2.out" }, 0)
+        // Outer laptop bezel + keyboard zooms past viewport and fades cleanly
+        .to(
+          laptopFrameRef.current,
+          {
+            scale: 2.35,
+            opacity: 0,
+            duration: 0.72,
+            ease: "power2.inOut",
+          },
+          0
+        )
+        // Single crisp Hero content scales smoothly from laptop-screen size to 1:1 full viewport
+        .to(
+          heroContentRef.current,
+          {
+            scale: 1,
+            y: 0,
+            duration: 0.78,
+            ease: "power2.inOut",
+          },
+          0
+        )
+        // Brief settle before releasing into About
+        .to({}, { duration: 0.18 });
+    });
+
+    // Mobile / Tablet: Normal 1:1 scale
+    mm.add("(max-width: 1023px)", () => {
+      gsap.set(heroContentRef.current, { scale: 1, y: 0 });
+    });
+
+    return () => mm.revert();
+  }, [reducedMotion]);
+
   return (
     <section
       id="home"
-      className="relative min-h-screen pt-32 pb-16 overflow-hidden bg-[#1c2529] flex flex-col md:flex-row items-center px-8 md:px-20"
+      ref={pinRef}
+      className="relative min-h-screen overflow-hidden bg-[#080508] flex items-center justify-center"
     >
-      {/* Dynamic Background Elements */}
-      <div className="absolute top-20 left-10 w-64 h-64 bg-teal-500/10 rounded-full blur-3xl animate-pulse-slow"></div>
-      <div className="absolute bottom-20 right-10 w-80 h-80 bg-green-500/10 rounded-full blur-3xl animate-pulse-slow"></div>
+      {/* Subtle Obsidian + Crimson Ambient Glow */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 hero-grid opacity-45" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[420px] rounded-full bg-rose-600/20 blur-[160px]"
+      />
 
-      {/* Main Content */}
-      <div className="relative z-10 flex-1 text-center md:text-left space-y-8">
-        <MotionWrapper delay={0}>
-          <h1 className="text-4xl lg:text-7xl md:text-5xl font-extrabold text-white">
-            Hi There! <span className="inline-block animate-bounce">👋</span>
-          </h1>
-        </MotionWrapper>
+      {/* Desktop Only: Clean Laptop Bezel & Base framing the Hero Content */}
+      {!reducedMotion && (
+        <div
+          ref={laptopFrameRef}
+          aria-hidden="true"
+          className="hidden lg:flex flex-col items-center justify-center pointer-events-none absolute inset-0 z-10 will-change-transform"
+        >
+          {/* Laptop Screen Bezel */}
+          <div className="w-[640px] xl:w-[740px] aspect-[16/10] rounded-t-3xl bg-gradient-to-b from-[#200f15] to-[#0e0609] border border-rose-400/35 p-3.5 shadow-[0_30px_100px_rgba(244,63,94,0.22)]">
+            <div className="w-full h-full rounded-2xl bg-[#080508]/95 border border-rose-500/20" />
+          </div>
 
-        <MotionWrapper delay={0.2}>
-          <h2 className="text-5xl md:text-6xl font-bold lg:text-8xl">
-            I’m{" "}
-            <span className="text-gradient">
-              Riya Singh
-            </span>
-          </h2>
-        </MotionWrapper>
+          {/* Laptop Keyboard Base */}
+          <div className="w-[720px] xl:w-[830px] h-5 rounded-b-2xl bg-gradient-to-b from-[#28121a] to-[#10070a] border-x border-b border-rose-500/30 shadow-[0_30px_70px_rgba(0,0,0,0.9)] flex items-center justify-center">
+            <div className="w-24 h-1 rounded-full bg-rose-400/35" />
+          </div>
 
-        <MotionWrapper delay={0.4}>
-          <div className="h-12 md:h-16 text-2xl md:text-4xl text-gray-300 font-medium">
-            <span className="text-teal-400">
-              <Typewriter
-                words={[
-                  "MERN Stack Developer",
-                  "Generative AI Enthusiast",
-                  "AI Agent Builder",
-                  "Creative Problem Solver",
-                ]}
-                loop={0}
-                cursor
-                cursorStyle="_"
-                typeSpeed={70}
-                deleteSpeed={50}
-                delaySpeed={1500}
-              />
+          {/* Soft Desk Reflection */}
+          <div className="w-[540px] h-8 rounded-full bg-rose-600/20 blur-2xl -mt-2" />
+        </div>
+      )}
+
+      {/* Single Crisp Hero Content (Zero Overlap — Scales from inside the laptop to full viewport) */}
+      <div
+        ref={heroContentRef}
+        className="relative z-20 w-full flex flex-col justify-center px-6 sm:px-10 md:px-16 lg:px-24 py-20 will-change-transform"
+      >
+        <div className="max-w-5xl mx-auto w-full text-center space-y-6">
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-crimson border border-rose-500/30">
+            <span className="w-2 h-2 rounded-full bg-rose-500 shadow-[0_0_10px_#f43f5e]" />
+            <span className="text-xs font-medium tracking-wide text-rose-100">
+              Full-Stack Developer &amp; GenAI Engineer
             </span>
           </div>
-        </MotionWrapper>
 
-        <MotionWrapper delay={0.6}>
-          <div className="flex flex-wrap justify-center md:justify-start gap-5 pt-4">
+          <div className="space-y-1.5">
+            <h1 className="font-sans text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-[-0.03em] leading-[1.06] text-white">
+              Hi There! <span className="inline-block animate-bounce ml-1">👋</span>
+            </h1>
+            <h2 className="font-sans text-4xl sm:text-6xl lg:text-[4.6rem] font-extrabold tracking-[-0.03em] leading-[1.06] text-white">
+              I&apos;m <span className="text-crimson-gradient">Riya Singh</span>
+            </h2>
+          </div>
+
+          <div className="text-lg sm:text-2xl text-gray-300 font-medium h-9 flex items-center justify-center">
+            <Typewriter
+              words={[
+                "MERN Stack Developer",
+                "Generative AI Enthusiast",
+                "AI Agent Builder",
+                "Creative Problem Solver",
+              ]}
+              loop={0}
+              cursor
+              cursorStyle="_"
+              typeSpeed={65}
+              deleteSpeed={42}
+              delaySpeed={1500}
+            />
+          </div>
+
+          <p className="text-gray-300/85 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+            Crafting scalable <span className="text-white font-semibold">MERN &amp; Next.js</span> applications
+            powered by <span className="text-rose-300 font-semibold">RAG pipelines, LLMs, and AI Agents</span>
+            — blending clean engineering with immersive interfaces.
+          </p>
+
+          <div className="flex flex-wrap justify-center gap-4 pt-2">
             <Link
               to="projects"
               smooth={true}
-              className="px-8 py-4 bg-teal-500 hover:bg-teal-600 text-white rounded-2xl shadow-xl shadow-teal-500/20 transition-all transform hover:-translate-y-1 font-bold cursor-pointer"
+              duration={600}
+              className="group inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-gradient-to-r from-rose-600 via-rose-500 to-pink-500 text-white font-bold text-sm sm:text-base shadow-[0_10px_35px_rgba(244,63,94,0.45)] hover:shadow-[0_14px_45px_rgba(244,63,94,0.7)] transition-all transform hover:-translate-y-0.5 cursor-pointer"
             >
-              Explore My Work
+              <span>Explore My Work</span>
+              <ArrowRight size={17} className="group-hover:translate-x-1 transition-transform" />
             </Link>
+
             <button
+              type="button"
               onClick={() => navigate("/resume")}
-              className="px-8 py-4 border-2 border-teal-500 text-teal-400 hover:bg-teal-500 hover:text-white rounded-2xl shadow-xl transition-all transform hover:-translate-y-1 font-bold"
+              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full glass-crimson border border-rose-500/35 text-rose-100 hover:bg-rose-500/15 hover:border-rose-400 transition-all transform hover:-translate-y-0.5 font-semibold text-sm sm:text-base cursor-pointer"
             >
-              View Resume
+              <FileText size={17} className="text-rose-400" />
+              <span>View Resume</span>
             </button>
           </div>
-        </MotionWrapper>
+
+          <div className="flex items-center justify-center gap-3 pt-3">
+            <a
+              href="https://github.com/SinghRiya05"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              className="p-2.5 rounded-full glass-crimson border border-white/10 hover:border-rose-400/60 hover:text-rose-300 text-gray-300 transition-colors"
+            >
+              <Github size={17} />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/riya05singh/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="p-2.5 rounded-full glass-crimson border border-white/10 hover:border-rose-400/60 hover:text-rose-300 text-gray-300 transition-colors"
+            >
+              <Linkedin size={17} />
+            </a>
+            <a
+              href="https://x.com/RiyaRajput89506"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="X / Twitter"
+              className="p-2.5 rounded-full glass-crimson border border-white/10 hover:border-rose-400/60 hover:text-rose-300 text-gray-300 transition-colors"
+            >
+              <Twitter size={17} />
+            </a>
+          </div>
+        </div>
       </div>
 
-      {/* Right Image with Floating Effect */}
-      <MotionWrapper delay={0.8} direction="right" className="flex-1">
-        <div className="relative flex justify-center mt-12 md:mt-0 animate-float">
-          <div className="absolute inset-0 bg-teal-400/20 rounded-full blur-2xl scale-75"></div>
-          <img
-            src={images.Home1}
-            alt="profile"
-            className="relative w-80 md:w-[450px] lg:w-[550px] object-contain drop-shadow-2xl filter brightness-110"
-          />
+      {/* Minimal Scroll Cue at Bottom */}
+      {!reducedMotion && (
+        <div
+          ref={scrollCueRef}
+          className="hidden lg:flex flex-col items-center gap-2.5 absolute bottom-7 left-1/2 -translate-x-1/2 z-30 pointer-events-none"
+        >
+          <span className="w-5 h-8 rounded-full border border-rose-400/45 flex items-start justify-center p-1">
+            <span className="w-1 h-2 rounded-full bg-rose-400 animate-bounce" />
+          </span>
+          <span className="font-mono text-[11px] uppercase tracking-[0.26em] text-rose-200/80">
+            Scroll to Enter
+          </span>
         </div>
-      </MotionWrapper>
+      )}
     </section>
   );
 }
-
-export default Home;
