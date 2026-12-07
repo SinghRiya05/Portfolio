@@ -12,6 +12,7 @@ import {
   CheckCircle2,
   ArrowRight,
 } from "lucide-react";
+import { StickyStackSection } from "./ui/StickyStackSection";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -120,19 +121,6 @@ export default function InteractiveInfo() {
           scrub: 0.7,
         },
       });
-
-      gsap.from(".exp-reveal", {
-        y: 32,
-        duration: 0.8,
-        stagger: 0.1,
-        ease: "power3.out",
-        immediateRender: false,
-        scrollTrigger: {
-          trigger: section,
-          start: "top 85%",
-          once: true,
-        },
-      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -142,11 +130,12 @@ export default function InteractiveInfo() {
   const ActiveIcon = activeItem.icon;
 
   return (
-    <section
+    <StickyStackSection
       id="experience"
-      ref={sectionRef}
-      className="relative bg-[#070407] text-white py-28 md:py-36 px-6 sm:px-10 md:px-16 lg:px-20 overflow-hidden border-t border-white/[0.06]"
+      zIndex={45}
+      className="bg-[#070407] text-white py-28 md:py-36 px-6 sm:px-10 md:px-16 lg:px-20 overflow-x-clip"
     >
+      <div ref={sectionRef} className="relative">
       <div
         ref={orbRef}
         aria-hidden="true"
@@ -406,6 +395,7 @@ export default function InteractiveInfo() {
           </div>
         </div>
       </div>
-    </section>
+      </div>
+    </StickyStackSection>
   );
 }

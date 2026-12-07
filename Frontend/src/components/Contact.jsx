@@ -15,6 +15,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { StickyStackSection } from "./ui/StickyStackSection";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -112,11 +113,12 @@ export default function Contact() {
   };
 
   return (
-    <section
+    <StickyStackSection
       id="contact"
-      ref={sectionRef}
-      className="relative bg-[#080508] text-white py-28 md:py-36 px-6 sm:px-10 md:px-16 lg:px-20 overflow-hidden border-t border-white/[0.06]"
+      zIndex={48}
+      className="bg-[#080508] text-white py-28 md:py-36 px-6 sm:px-10 md:px-16 lg:px-20 overflow-x-clip"
     >
+      <div ref={sectionRef} className="relative">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -bottom-32 left-1/2 -translate-x-1/2 w-[760px] h-[420px] rounded-full bg-gradient-to-t from-rose-600/18 via-pink-500/8 to-transparent blur-[150px]"
@@ -317,6 +319,7 @@ export default function Contact() {
           </form>
         </div>
       </div>
-    </section>
+      </div>
+    </StickyStackSection>
   );
 }

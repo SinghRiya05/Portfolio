@@ -3,6 +3,7 @@ import { motion as Motion, AnimatePresence } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Card from "./Card";
+import { StickyStackSection } from "../ui/StickyStackSection";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -92,11 +93,12 @@ export default function Skills() {
   const marqueeB = ["GENERATIVE AI", "RAG PIPELINES", "EXPRESS.JS", "TAILWIND CSS", "REDIS", "DOCKER", "JAVA DSA"];
 
   return (
-    <section
+    <StickyStackSection
       id="skills"
-      ref={sectionRef}
-      className="relative bg-[#080508] scroll-mt-16 text-white py-28 md:py-36 overflow-hidden border-t border-white/[0.06]"
+      zIndex={30}
+      className="bg-[#080508] text-white py-28 md:py-36 overflow-x-clip"
     >
+      <div ref={sectionRef} className="relative">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 hero-grid opacity-30" />
       <div
         aria-hidden="true"
@@ -195,6 +197,7 @@ export default function Skills() {
           </AnimatePresence>
         </Motion.div>
       </div>
-    </section>
+      </div>
+    </StickyStackSection>
   );
 }

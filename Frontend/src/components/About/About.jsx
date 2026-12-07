@@ -13,6 +13,7 @@ import {
   ArrowUpRight,
   Terminal,
 } from "lucide-react";
+import { StickyStackSection } from "../ui/StickyStackSection";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -96,19 +97,6 @@ export default function About() {
         },
       });
 
-      // Left sticky card subtle parallax entrance
-      gsap.from(introCardRef.current, {
-        y: 32,
-        duration: 0.85,
-        ease: "power3.out",
-        immediateRender: false,
-        scrollTrigger: {
-          trigger: introCardRef.current,
-          start: "top 88%",
-          once: true,
-        },
-      });
-
       // Vertical storytelling progress rail
       gsap.fromTo(
         progressRailRef.current,
@@ -124,20 +112,6 @@ export default function About() {
           },
         }
       );
-
-      // Staggered card reveals + subtle 3D depth parallax on right column
-      gsap.from(".about-reveal", {
-        y: 34,
-        duration: 0.8,
-        stagger: 0.08,
-        ease: "power3.out",
-        immediateRender: false,
-        scrollTrigger: {
-          trigger: ".about-story-grid",
-          start: "top 88%",
-          once: true,
-        },
-      });
 
       gsap.to(".about-story-grid", {
         y: -45,
@@ -155,11 +129,12 @@ export default function About() {
   }, [reducedMotion]);
 
   return (
-    <section
+    <StickyStackSection
       id="about"
-      ref={sectionRef}
-      className="relative min-h-screen bg-[#080508] text-white py-28 md:py-36 px-6 sm:px-10 md:px-16 lg:px-20 overflow-hidden border-t border-white/[0.06]"
+      zIndex={20}
+      className="min-h-screen bg-[#080508] text-white py-28 md:py-36 px-6 sm:px-10 md:px-16 lg:px-20 overflow-x-clip"
     >
+      <div ref={sectionRef} className="relative">
       {/* Clean crimson ambient glow (no noisy grid/watermark clutter) */}
       <div
         aria-hidden="true"
@@ -345,6 +320,7 @@ export default function About() {
           </div>
         </div>
       </div>
-    </section>
+      </div>
+    </StickyStackSection>
   );
 }

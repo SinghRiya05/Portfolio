@@ -1,21 +1,32 @@
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Link } from "react-scroll";
 import { useNavigate } from "react-router-dom";
 import { Typewriter } from "react-simple-typewriter";
 import { ArrowRight, FileText, Github, Linkedin, Twitter } from "lucide-react";
+import { motion as Motion, useScroll, useTransform } from "framer-motion";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Home() {
   const navigate = useNavigate();
+  const outerRef = useRef(null);
   const pinRef = useRef(null);
+  const sentinelRef = useRef(null);
   const laptopFrameRef = useRef(null);
   const scrollCueRef = useRef(null);
   const heroContentRef = useRef(null);
 
   const [reducedMotion, setReducedMotion] = useState(false);
+
+  const { scrollYProgress: exitProgress } = useScroll({
+    target: sentinelRef,
+    offset: ["start end", "start start"],
+  });
+
+  const depthScale = useTransform(exitProgress, [0, 1], [1, 0.955]);
+  const depthOpacity = useTransform(exitProgress, [0, 1], [1, 0.45]);
+  const depthY = useTransform(exitProgress, [0, 1], [0, -18]);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -26,12 +37,12 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    const pinEl = pinRef.current;
-    if (!pinEl || reducedMotion) return;
+    const outerEl = outerRef.current;
+    if (!outerEl || reducedMotion) return;
 
     const mm = gsap.matchMedia();
 
-    // Desktop: Single-source Hero scales seamlessly from inside the laptop screen -> full viewport
+    // Desktop: Sticky Hero scales seamlessly from inside the laptop screen -> full viewport
     mm.add("(min-width: 1024px)", () => {
       gsap.set(laptopFrameRef.current, { scale: 1, opacity: 1 });
       gsap.set(heroContentRef.current, { scale: 0.54, y: -16 });
@@ -39,13 +50,10 @@ export default function Home() {
 
       const tl = gsap.timeline({
         scrollTrigger: {
-          trigger: pinEl,
-          pin: true,
+          trigger: outerEl,
           scrub: 0.65,
           start: "top top",
           end: "+=1150",
-          anticipatePin: 1,
-          refreshPriority: 2,
         },
       });
 
@@ -84,12 +92,36 @@ export default function Home() {
     return () => mm.revert();
   }, [reducedMotion]);
 
+  const scrollToProjects = () => {
+    const anchor =
+      document.querySelector('[data-nav-anchor="projects"]') ||
+      document.getElementById("projects");
+    if (anchor) {
+      const top = anchor.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top, behavior: "smooth" });
+    }
+  };
+
   return (
-    <section
-      id="home"
-      ref={pinRef}
-      className="relative min-h-screen overflow-hidden bg-[#080508] flex items-center justify-center"
-    >
+    <>
+      <span
+        data-nav-anchor="home"
+        aria-hidden="true"
+        className="block h-0 w-0 pointer-events-none"
+      />
+      <div
+        ref={outerRef}
+        className={`relative z-10 ${
+          reducedMotion ? "" : "lg:h-[calc(100vh+1150px)]"
+        }`}
+      >
+        <section
+          id="home"
+          ref={pinRef}
+          className={`${
+            reducedMotion ? "relative" : "sticky top-0"
+          } min-h-screen overflow-hidden bg-[#080508] flex items-center justify-center`}
+        >
       {/* Subtle Obsidian + Crimson Ambient Glow */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 hero-grid opacity-45" />
       <div
@@ -120,10 +152,24 @@ export default function Home() {
       )}
 
       {/* Single Crisp Hero Content (Zero Overlap — Scales from inside the laptop to full viewport) */}
-      <div
-        ref={heroContentRef}
-        className="relative z-20 w-full flex flex-col justify-center px-6 sm:px-10 md:px-16 lg:px-24 py-20 will-change-transform"
+      <Motion.div
+        style={
+          reducedMotion
+            ? undefined
+            : {
+                scale: depthScale,
+                opacity: depthOpacity,
+                y: depthY,
+                transformOrigin: "center bottom",
+                willChange: "transform, opacity",
+              }
+        }
+        className="relative z-20 w-full"
       >
+        <div
+          ref={heroContentRef}
+          className="relative z-20 w-full flex flex-col justify-center px-6 sm:px-10 md:px-16 lg:px-24 py-20 will-change-transform"
+        >
         <div className="max-w-5xl mx-auto w-full text-center space-y-6">
           <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-crimson border border-rose-500/30">
             <span className="w-2 h-2 rounded-full bg-rose-500 shadow-[0_0_10px_#f43f5e]" />
@@ -165,15 +211,14 @@ export default function Home() {
           </p>
 
           <div className="flex flex-wrap justify-center gap-4 pt-2">
-            <Link
-              to="projects"
-              smooth={true}
-              duration={600}
+            <button
+              type="button"
+              onClick={scrollToProjects}
               className="group inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-gradient-to-r from-rose-600 via-rose-500 to-pink-500 text-white font-bold text-sm sm:text-base shadow-[0_10px_35px_rgba(244,63,94,0.45)] hover:shadow-[0_14px_45px_rgba(244,63,94,0.7)] transition-all transform hover:-translate-y-0.5 cursor-pointer"
             >
               <span>Explore My Work</span>
               <ArrowRight size={17} className="group-hover:translate-x-1 transition-transform" />
-            </Link>
+            </button>
 
             <button
               type="button"
@@ -215,7 +260,8 @@ export default function Home() {
             </a>
           </div>
         </div>
-      </div>
+        </div>
+      </Motion.div>
 
       {/* Minimal Scroll Cue at Bottom */}
       {!reducedMotion && (
@@ -231,6 +277,13 @@ export default function Home() {
           </span>
         </div>
       )}
-    </section>
+        </section>
+      </div>
+      <div
+        ref={sentinelRef}
+        aria-hidden="true"
+        className="h-0 w-full pointer-events-none"
+      />
+    </>
   );
 }

@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import { GitBranch, Menu, X, Download } from "lucide-react";
-import { Link } from "react-scroll";
 import { useNavigate } from "react-router-dom";
 
 const NAV_LINKS = [
@@ -18,6 +17,17 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [showNav, setShowNav] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeSection, setActiveSection] = useState("home");
+
+  const scrollToSection = (id) => {
+    const anchor =
+      document.querySelector(`[data-nav-anchor="${id}"]`) ||
+      document.getElementById(id);
+    if (anchor) {
+      const top = anchor.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top, behavior: "smooth" });
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -29,6 +39,19 @@ export default function Navbar() {
 
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       setScrollProgress(docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0);
+
+      const scrollPos = y + 140;
+      let current = "home";
+      for (const link of NAV_LINKS) {
+        const anchor = document.querySelector(`[data-nav-anchor="${link.to}"]`);
+        if (anchor) {
+          const anchorTop = anchor.getBoundingClientRect().top + y;
+          if (scrollPos >= anchorTop) {
+            current = link.to;
+          }
+        }
+      }
+      setActiveSection(current);
     };
 
     handleScroll();
@@ -73,21 +96,22 @@ export default function Navbar() {
 
           {/* Desktop Nav Links */}
           <div className="hidden lg:flex items-center gap-7 text-xs font-semibold uppercase tracking-[0.16em] text-gray-400">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.to}
-                to={link.to}
-                smooth={true}
-                spy={true}
-                offset={-60}
-                duration={550}
-                activeClass="!text-rose-300 nav-active-dot"
-                className="cursor-pointer hover:text-white transition-colors duration-300 relative py-1.5 group"
-              >
-                {link.name}
-                <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-gradient-to-r from-rose-500 to-pink-400 transition-all duration-300 group-hover:w-full rounded-full" />
-              </Link>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const isActive = activeSection === link.to;
+              return (
+                <button
+                  key={link.to}
+                  type="button"
+                  onClick={() => scrollToSection(link.to)}
+                  className={`cursor-pointer hover:text-white transition-colors duration-300 relative py-1.5 group ${
+                    isActive ? "!text-rose-300 nav-active-dot" : ""
+                  }`}
+                >
+                  {link.name}
+                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-gradient-to-r from-rose-500 to-pink-400 transition-all duration-300 group-hover:w-full rounded-full" />
+                </button>
+              );
+            })}
           </div>
 
           {/* Right Actions */}
@@ -142,20 +166,20 @@ export default function Navbar() {
       >
         <div className="flex flex-col gap-4">
           {NAV_LINKS.map((link, idx) => (
-            <Link
+            <button
               key={link.to}
-              to={link.to}
-              smooth={true}
-              duration={550}
-              offset={-60}
-              onClick={() => setOpen(false)}
-              className="flex items-baseline gap-4 py-2.5 border-b border-white/[0.06] text-2xl sm:text-3xl font-bold text-white hover:text-rose-300 transition-colors cursor-pointer"
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                scrollToSection(link.to);
+              }}
+              className="flex items-baseline gap-4 py-2.5 border-b border-white/[0.06] text-2xl sm:text-3xl font-bold text-white hover:text-rose-300 transition-colors cursor-pointer text-left"
             >
               <span className="font-mono text-xs text-rose-400">
                 {String(idx + 1).padStart(2, "0")}
               </span>
               <span>{link.name}</span>
-            </Link>
+            </button>
           ))}
         </div>
 

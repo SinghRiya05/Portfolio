@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion as Motion, AnimatePresence } from "framer-motion";
@@ -12,6 +13,7 @@ import {
   Globe,
 } from "lucide-react";
 import { images } from "../../assets/image";
+import { StickyStackSection } from "../ui/StickyStackSection";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -127,11 +129,12 @@ export default function Project() {
   };
 
   return (
-    <section
+    <StickyStackSection
       id="projects"
-      ref={sectionRef}
-      className="relative bg-[#070407] scroll-mt-16 text-white py-28 md:py-36 px-6 sm:px-10 md:px-16 lg:px-20 border-t border-white/[0.06]"
+      zIndex={40}
+      className="bg-[#070407] text-white py-28 md:py-36 px-6 sm:px-10 md:px-16 lg:px-20 overflow-x-clip"
     >
+      <div ref={sectionRef} className="relative">
       {/* Subtle ambient crimson glow */}
       <div
         aria-hidden="true"
@@ -354,15 +357,17 @@ export default function Project() {
       </div>
 
       {/* Case Study Deep-Dive Modal */}
-      <AnimatePresence>
-        {selectedProject && (
-          <Motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedProject(null)}
-            className="fixed inset-0 z-[80] bg-black/80 backdrop-blur-xl flex items-center justify-center p-4 sm:p-6"
-          >
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {selectedProject && (
+              <Motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setSelectedProject(null)}
+                className="fixed inset-0 z-[80] bg-black/80 backdrop-blur-xl flex items-center justify-center p-4 sm:p-6"
+              >
             <Motion.div
               initial={{ opacity: 0, y: 24, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -455,9 +460,12 @@ export default function Project() {
                 </div>
               </div>
             </Motion.div>
-          </Motion.div>
+              </Motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
-    </section>
+      </div>
+    </StickyStackSection>
   );
 }
